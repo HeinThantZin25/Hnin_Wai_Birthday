@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#09030d">
+<title>Happy 21st Birthday, Hnin Wai! ✨</title>
+<style>
+:root{--pink:#9b8cff;--hot:#48d9e8;--pale:#e8e3ff;--muted:#a9a2d8;--deep:#070817}
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;min-height:100%;background:#08030b;color:#fff;font-family:Georgia,"Times New Roman",serif}
+body{overflow:hidden}
+button{font:inherit}
+#ambient{position:fixed;inset:0;z-index:0;overflow:hidden;background:radial-gradient(ellipse at 50% 20%,#22265b 0,#10142d 48%,#030510 100%)}
+.ambient-heart{position:absolute;color:#8f9cff;opacity:.13;font-family:Arial,sans-serif;animation:floatUp linear infinite;text-shadow:0 0 16px #54d9ee}
+@keyframes floatUp{from{transform:translateY(110vh) rotate(-15deg);opacity:0}12%{opacity:.17}85%{opacity:.12}to{transform:translateY(-15vh) rotate(18deg);opacity:0}}
+#app{position:relative;z-index:1;width:100%;height:100svh;min-height:540px;display:grid;place-items:center;padding:16px}
+.screen{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:18px;opacity:0;visibility:hidden;transition:opacity .8s ease,visibility .8s}
+.screen.active{opacity:1;visibility:visible}
+.intro-card{width:min(92vw,430px);padding:30px 25px 28px;text-align:center;border:1px solid rgba(125,145,255,.28);border-radius:24px;background:linear-gradient(145deg,rgba(23,25,65,.96),rgba(7,9,27,.98));box-shadow:0 20px 80px #000a,0 0 50px #5c74ff26;position:relative;overflow:hidden}
+.intro-card:before{content:"";position:absolute;inset:-50%;background:radial-gradient(circle at 50% 20%,#58d8ff1c,transparent 48%);pointer-events:none}
+.kicker{font:700 10px/1.5 system-ui,sans-serif;letter-spacing:.3em;text-transform:uppercase;color:#f2cf8e}
+.intro-card h1{font-size:clamp(34px,8vw,48px);line-height:1.03;font-weight:400;margin:14px 0 12px;color:#eeeaff;text-shadow:0 0 24px #8c9dff99}
+.intro-art{height:145px;display:grid;place-items:center;position:relative}
+.intro-art .big-heart{font-size:92px;color:#a9a5ff;filter:drop-shadow(0 0 18px #55d9ed);animation:heartbeat 1.8s ease-in-out infinite}
+.intro-art .orbit{position:absolute;width:170px;height:75px;border:1px solid #78dff255;border-radius:50%;transform:rotate(-18deg);box-shadow:0 0 18px #5d83ff44}
+@keyframes heartbeat{0%,100%{transform:scale(1)}15%{transform:scale(1.12)}30%{transform:scale(1)}45%{transform:scale(1.07)}}
+.intro-sub{color:#c8c9ed;font:12px/1.7 system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;margin:0 0 22px}
+.primary{border:1px solid #ffe0a0;border-radius:999px;padding:14px 25px;background:linear-gradient(100deg,#5256bd,#168da9);color:white;font:800 10px system-ui,sans-serif;letter-spacing:.2em;text-transform:uppercase;cursor:pointer;box-shadow:0 8px 28px #4b9fe84a;transition:transform .2s,filter .2s}
+.primary:hover{filter:brightness(1.13);transform:translateY(-2px)}
+.primary:active{transform:scale(.97)}
+.small-note{font:10px system-ui,sans-serif;color:#9b718c;margin:18px 0 0;letter-spacing:.08em}
+#universeScreen{padding:0;align-items:stretch}
+.universe{width:100%;height:100%;position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 54%,#1b2050 0,#080b1c 58%,#02030a 100%)}
+#space{position:absolute;inset:0;width:100%;height:100%}
+.top-label{position:absolute;top:max(18px,env(safe-area-inset-top));left:0;right:0;text-align:center;pointer-events:none;text-transform:uppercase;letter-spacing:.28em;font:700 10px system-ui,sans-serif;color:#aab9ff;text-shadow:0 0 14px #5bdcf0}
+.scene-title{position:absolute;top:48px;left:0;right:0;text-align:center;font-size:clamp(20px,4vw,29px);font-weight:400;color:#eeeaff;text-shadow:0 0 20px #738dffb8;pointer-events:none}
+.scene-hint{position:absolute;bottom:max(16px,env(safe-area-inset-bottom));left:0;right:0;text-align:center;color:#b8c7f4;font:11px/1.6 system-ui,sans-serif;letter-spacing:.12em;pointer-events:none;text-shadow:0 1px 10px #000}
+.scene-actions{position:absolute;right:14px;top:14px;display:flex;gap:8px}
+.ghost-btn{border:1px solid #9bbaff66;border-radius:999px;padding:9px 13px;background:#0d1230cc;color:#e8edff;font:10px system-ui,sans-serif;letter-spacing:.1em;cursor:pointer;backdrop-filter:blur(8px)}
+.ghost-btn:hover{background:#293d83}
+#heartHotspot{position:absolute;left:50%;top:40%;width:min(54vw,480px);height:min(54vw,480px);transform:translate(-50%,-50%);border:0;border-radius:50%;background:transparent;cursor:pointer;z-index:2}
+#heartHotspot:focus-visible{outline:2px solid #ffd5e8;outline-offset:5px}
+#messageLayer{position:fixed;z-index:8;inset:0;background:#030615e8;backdrop-filter:blur(12px);display:none;align-items:center;justify-content:center;padding:18px}
+#messageLayer.show{display:flex;animation:fadeIn .35s ease}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.message-card{width:min(92vw,430px);max-height:88svh;overflow:auto;padding:24px;border-radius:22px;border:1px solid #91a8ff55;background:linear-gradient(145deg,#20265b,#090d25 80%);box-shadow:0 25px 90px #000c,0 0 45px #4b8dff2a;text-align:center;animation:cardPop .4s cubic-bezier(.2,.8,.2,1)}
+@keyframes cardPop{from{transform:translateY(15px) scale(.96)}to{transform:none}}
+.message-image{height:150px;border-radius:14px;margin-bottom:18px;display:grid;place-items:center;background:radial-gradient(circle,#303c89,#0b1530 70%);font-size:75px;box-shadow:inset 0 0 30px #ff9b4522}
+.message-card h2{font-size:30px;font-weight:400;color:#eeeaff;margin:8px 0 12px}
+.message-card p{font:13px/1.9 system-ui,sans-serif;color:#dce4ff;margin:0}
+.message-card .signature{font:italic 18px Georgia,serif;color:#aeeeff;margin:18px 0}
+.card-controls{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin-top:18px}
+.secondary{border:1px solid #9bbaff66;border-radius:999px;padding:11px 18px;background:#111a3e;color:#e8edff;font:700 10px system-ui,sans-serif;letter-spacing:.14em;cursor:pointer}
+.secondary:hover{background:#293d83}
+#toast{position:fixed;z-index:9;bottom:20px;left:50%;transform:translateX(-50%);background:#101a3d;border:1px solid #8caaff66;border-radius:999px;padding:10px 15px;color:#e5edff;font:11px system-ui,sans-serif;opacity:0;pointer-events:none;transition:opacity .3s}
+#toast.show{opacity:1}
+@media(max-height:650px){.scene-title{top:38px}.intro-card{padding:22px}.intro-art{height:105px}.intro-art .big-heart{font-size:70px}.message-image{height:110px}}
+</style>
+</head>
+<body>
+<div id="ambient" aria-hidden="true"></div>
+<main id="app">
+  <section class="screen active" id="introScreen">
+    <div class="intro-card">
+      <div class="kicker">A little galaxy made to celebrate Hnin Wai</div>
+      <h1>Happy 21st Birthday,<br>Hnin Wai!</h1>
+      <div class="intro-art"><div class="orbit"></div><div class="big-heart">🎂</div></div>
+      <p class="intro-sub">Hope 21 brings you plenty of good days and great memories.</p>
+      <button class="primary" id="enterButton">ENTER YOUR BIRTHDAY GALAXY&nbsp; ✨</button>
+      <p class="small-note">A CELEBRATION FOR HNIN WAI · 21</p>
+    </div>
+  </section>
+
+  <section class="screen" id="universeScreen">
+    <div class="universe">
+      <canvas id="space" aria-label="Animated galaxy with a heart made of starlight"></canvas>
+      <div class="top-label">HAPPY 21ST BIRTHDAY, HNIN WAI</div>
+      <div class="scene-title">A whole galaxy of birthday wishes</div>
+      <button id="heartHotspot" aria-label="Tap the galaxy heart to open a birthday message"></button>
+      <div class="scene-actions">
+        <button class="ghost-btn" id="forYouButton">MAKE A WISH ✨</button>
+        <button class="ghost-btn" id="foreverButton">BIRTHDAY WISHES</button>
+      </div>
+      <div class="scene-hint">TAP THE GALAXY HEART FOR A BIRTHDAY SURPRISE&nbsp; ✨</div>
+    </div>
+  </section>
+</main>
+
+<div id="messageLayer" role="dialog" aria-modal="true" aria-labelledby="messageTitle">
+  <article class="message-card">
+    <div class="message-image" id="messageIcon">🎂</div>
+    <div class="kicker" id="messageKicker">21 wishes for an amazing year</div>
+    <h2 id="messageTitle">The Birthday Star</h2>
+    <p id="messageText"></p>
+    <div class="signature" id="messageSignature">From your birthday well-wisher</div>
+    <div class="card-controls">
+      <button class="secondary" id="backButton">BACK TO THE CELEBRATION</button>
+      <button class="primary" id="nextButton">NEXT WISH&nbsp; →</button>
+    </div>
+  </article>
+</div>
+<div id="toast">✨ Happy 21st Birthday, Hnin Wai! ✨</div>
+
+<script>
+(() => {
+'use strict';
+const $ = id => document.getElementById(id);
+const intro = $('introScreen'), universeScreen = $('universeScreen');
+const canvas = $('space'), ctx = canvas.getContext('2d');
+// Keep the birthday effects animated even when the visitor's device requests reduced motion.
+const reduceMotion = {matches:false};
+const messages = [
+  {
+    icon:'🎂', kicker:'A birthday wish just for you', title:'Happy 21st Birthday, Hnin Wai!',
+    text:'Happy birthday, Hnin Wai! Hope you have a really lovely day, get to eat your favourite cake, laugh a lot, and spend time with the people who make you happy. You deserve all the good things coming your way.',
+    sign:'Have the best 21st! 🎂'
+  },
+  {
+    icon:'🌠', kicker:'Here’s to the year ahead', title:'Make 21 a Good One!',
+    text:'A new age, new stories, and plenty of chances to try something different. I hope this year brings you exciting little surprises, good opportunities, and lots of moments that make you think, “That was a great day.”',
+    sign:'Wishing you a fun year ahead ✨'
+  },
+  {
+    icon:'🎁', kicker:'One more wish before you go', title:'Keep Being You, Hnin Wai!',
+    text:'I hope things go well with whatever you’re working towards. Don’t be too hard on yourself when life gets busy, remember to enjoy the small things, and make time for the people and hobbies you love. Wishing you good health, success, and plenty of reasons to smile.',
+    sign:'Enjoy your day — you only turn 21 once! 🌟'
+  }
+];
+let currentMessage = 0, w=0, h=0, dpr=1, raf=0, started=false, lastTime=0;
+let stars=[], galaxy=[], heartParticles=[], orbitPhrases=[];
+const TAU=Math.PI*2;
+
+function seedRandom(seed){let s=seed>>>0;return()=>{s=(s*1664525+1013904223)>>>0;return s/4294967296;};}
+function makeParticles(){
+  const rand=seedRandom(74291);
+  stars=[];galaxy=[];heartParticles=[];
+  const count=Math.min(1700,Math.floor((w*h)/470));
+  for(let i=0;i<count;i++){
+    stars.push({x:rand()*w,y:rand()*h,r:.25+rand()*1.45,a:.2+rand()*.8,phase:rand()*TAU,speed:.3+rand()*1.2,pink:rand()>.55});
+  }
+  // Dense spiral disc, rendered in perspective as a luminous galaxy plane.
+  for(let i=0;i<7800;i++){
+    const arm=Math.floor(rand()*4);
+    const radius=Math.pow(rand(),.72)*Math.min(w*.62, h*.48);
+    const angle=arm*TAU/4+radius*.045+(rand()-.5)*.48;
+    const spread=(rand()-.5)*(10+radius*.11);
+    galaxy.push({r:radius,a:angle,spread,z:rand(),size:.25+rand()*1.15,hot:rand()});
+  }
+  // Particle heart: fill the classic heart curve, then scatter a fine sparkling edge.
+  const heartRand=seedRandom(9982);
+  for(let i=0;i<2600;i++){
+    const t=heartRand()*TAU;
+    const scale=Math.sqrt(heartRand());
+    const x=16*Math.pow(Math.sin(t),3);
+    const y=13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t);
+    heartParticles.push({
+      x:x/17,
+      y:-y/17,
+      z:(heartRand()-.5)*12,
+      size:.45+heartRand()*1.35,
+      alpha:.35+heartRand()*.65,
+      phase:heartRand()*TAU
+    });
+  }
+  orbitPhrases=[
+    'HAPPY 21ST, HNIN WAI!','MAKE A WISH','A YEAR OF NEW ADVENTURES',
+    'CAKE, LAUGHTER & GOOD TIMES','MAY YOUR DREAMS COME TRUE','HERE’S TO 21',
+    'MORE MEMORIES, MORE SMILES','A BRIGHT NEW CHAPTER',
+    'GOOD THINGS ARE AHEAD','HAVE THE BEST BIRTHDAY'
+  ];
+}
+function resize(){
+  const rect=canvas.getBoundingClientRect();
+  if(!rect.width||!rect.height)return;
+  w=rect.width;h=rect.height;dpr=Math.min(devicePixelRatio||1,2);
+  canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+  makeParticles();
+}
+function heartPoint(t,scale=1){
+  return {x:16*Math.pow(Math.sin(t),3)*scale,
+    y:-(13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t))*scale};
+}
+function drawBackground(time){
+  const grad=ctx.createRadialGradient(w*.5,h*.54,0,w*.5,h*.54,Math.max(w,h)*.7);
+  grad.addColorStop(0,'#18234d');grad.addColorStop(.55,'#090d24');grad.addColorStop(1,'#02030a');
+  ctx.fillStyle=grad;ctx.fillRect(0,0,w,h);
+  for(const s of stars){
+    const twinkle=reduceMotion.matches?1:(.55+.45*Math.sin(time*.001*s.speed+s.phase));
+    ctx.globalAlpha=s.a*twinkle;
+    ctx.fillStyle=s.pink?'#8d9dff':'#d7f8ff';
+    ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,TAU);ctx.fill();
+  }
+  ctx.globalAlpha=1;
+}
+function drawGalaxy(time){
+  const cx=w*.5, cy=h*.66, rx=Math.min(w*.48,560), ry=Math.min(h*.19,185);
+  ctx.save();
+  // Central black hole and pink accretion glow.
+  const glow=ctx.createRadialGradient(cx,cy,2,cx,cy,Math.max(rx*.27,70));
+  glow.addColorStop(0,'rgba(0,0,0,1)');
+  glow.addColorStop(.16,'rgba(4,1,8,.98)');
+  glow.addColorStop(.23,'rgba(68,210,238,.88)');
+  glow.addColorStop(.34,'rgba(91,91,220,.38)');
+  glow.addColorStop(1,'rgba(60,120,255,0)');
+  ctx.fillStyle=glow;ctx.beginPath();ctx.ellipse(cx,cy,rx*.34,ry*.65,0,0,TAU);ctx.fill();
+  for(let ring=0;ring<5;ring++){
+    ctx.beginPath();ctx.ellipse(cx,cy,rx*(.07+ring*.055),ry*(.1+ring*.1),0,0,TAU);
+    ctx.strokeStyle=`rgba(107,157,255,${.19-ring*.025})`;ctx.lineWidth=1.2+ring*.2;ctx.shadowColor='#55d9ed';ctx.shadowBlur=12;ctx.stroke();
+  }
+  ctx.shadowBlur=0;
+  const spin=reduceMotion.matches?0:time*.00007;
+  for(const p of galaxy){
+    const angle=p.a+spin*(.35+p.z);
+    const x=cx+Math.cos(angle)*p.r;
+    const y=cy+Math.sin(angle)*p.r*.34+p.spread;
+    if(y<cy-ry*1.7||y>h+20)continue;
+    const perspective=.45+.55*(1-p.z);
+    const alpha=Math.min(.95,(.2+p.hot*.62)*perspective);
+    ctx.globalAlpha=alpha;
+    ctx.fillStyle=p.hot>.84?'#f1fcff':p.hot>.46?'#75e8f2':'#8589ef';
+    ctx.beginPath();ctx.arc(x,y,p.size*perspective,0,TAU);ctx.fill();
+  }
+  ctx.globalAlpha=1;
+  // Curved glowing spiral trails.
+  for(let arm=0;arm<3;arm++){
+    ctx.beginPath();
+    for(let j=0;j<180;j++){
+      const t=j/179, a=t*TAU*1.5+arm*TAU/3+spin;
+      const r=8+t*rx*.28;
+      const x=cx+Math.cos(a)*r,y=cy+Math.sin(a)*r*.31;
+      if(j===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);
+    }
+    ctx.strokeStyle='rgba(92,143,255,.24)';ctx.lineWidth=2;ctx.shadowColor='#55d9ed';ctx.shadowBlur=9;ctx.stroke();
+  }
+  ctx.shadowBlur=0;
+  ctx.fillStyle='#050208';ctx.beginPath();ctx.ellipse(cx,cy,7,3.3,0,0,TAU);ctx.fill();
+  ctx.restore();ctx.globalAlpha=1;
+}
+function drawFloatingHeart(time){
+  const pulse=reduceMotion.matches?1:(1+.025*Math.sin(time*.002));
+  const cx=w*.5, cy=h*.365+(reduceMotion.matches?0:Math.sin(time*.001)*3);
+  const scale=Math.min(w*.0148,h*.0185,14.5)*pulse;
+
+  ctx.save();
+  // Broad, visible nebula halo.
+  const aura=ctx.createRadialGradient(cx,cy,8,cx,cy,scale*25);
+  aura.addColorStop(0,'rgba(75,190,255,.23)');
+  aura.addColorStop(.5,'rgba(103,91,255,.13)');
+  aura.addColorStop(1,'rgba(22,32,90,0)');
+  ctx.fillStyle=aura;
+  ctx.beginPath();ctx.arc(cx,cy,scale*25,0,TAU);ctx.fill();
+
+  // Draw directly on the canvas for reliable rendering in every browser.
+  function traceHeart(){
+    ctx.beginPath();
+    for(let i=0;i<=360;i++){
+      const p=heartPoint(i/360*TAU,scale);
+      const x=cx+p.x, y=cy+p.y;
+      if(i===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);
+    }
+    ctx.closePath();
+  }
+  traceHeart();
+  const fill=ctx.createLinearGradient(cx-scale*16,cy-scale*7,cx+scale*16,cy+scale*17);
+  fill.addColorStop(0,'rgba(75,190,255,.24)');
+  fill.addColorStop(.48,'rgba(119,103,255,.18)');
+  fill.addColorStop(1,'rgba(62,230,229,.22)');
+  ctx.fillStyle=fill;ctx.fill();
+
+  // Bright, unmistakable neon edge.
+  ctx.lineJoin='round';ctx.lineCap='round';
+  ctx.shadowColor='#42dcff';ctx.shadowBlur=38;
+  ctx.strokeStyle='rgba(76,211,255,.42)';ctx.lineWidth=17;
+  ctx.stroke();
+  ctx.shadowColor='#8a79ff';ctx.shadowBlur=23;
+  ctx.strokeStyle='rgba(153,143,255,.9)';ctx.lineWidth=5.5;
+  ctx.stroke();
+  const edge=ctx.createLinearGradient(cx-scale*16,cy-scale*7,cx+scale*16,cy+scale*17);
+  edge.addColorStop(0,'#f0ffff');
+  edge.addColorStop(.3,'#63e4ff');
+  edge.addColorStop(.65,'#a99aff');
+  edge.addColorStop(1,'#6affed');
+  ctx.shadowColor='#72eaff';ctx.shadowBlur=17;
+  ctx.strokeStyle=edge;ctx.lineWidth=2.8;
+  ctx.stroke();
+  ctx.shadowBlur=0;
+
+  // Moving starlight follows the outline.
+  for(let i=0;i<72;i++){
+    const t=(i/72+(reduceMotion.matches?0:time*.00004))%1;
+    const p=heartPoint(t*TAU,scale);
+    const twinkle=.45+.55*Math.sin(time*.003+i*1.7)**2;
+    ctx.globalAlpha=.4+.6*twinkle;
+    ctx.fillStyle=i%3===0?'#ffffff':(i%3===1?'#72edff':'#b5aaff');
+    ctx.shadowColor=ctx.fillStyle;ctx.shadowBlur=i%8===0?17:8;
+    ctx.beginPath();ctx.arc(cx+p.x,cy+p.y,i%8===0?2.5:1.25,0,TAU);ctx.fill();
+  }
+
+  // A few orbiting sparks, kept outside the heart silhouette.
+  for(let i=0;i<10;i++){
+    const a=i/10*TAU+(reduceMotion.matches?0:time*.00016*(i%2?1:-1));
+    const x=cx+Math.cos(a)*scale*20;
+    const y=cy+Math.sin(a)*scale*13;
+    ctx.globalAlpha=.55+.4*Math.sin(time*.002+i)**2;
+    ctx.fillStyle=i%2?'#8f9cff':'#8af4ff';
+    ctx.shadowColor=ctx.fillStyle;ctx.shadowBlur=14;
+    ctx.beginPath();ctx.arc(x,y,i%3===0?2.1:1.3,0,TAU);ctx.fill();
+  }
+  ctx.restore();
+  ctx.globalAlpha=1;ctx.shadowBlur=0;
+}
+function drawOrbitWords(time){
+  const cx=w/2,cy=h*.68, rx=Math.min(w*.43,500), ry=Math.min(h*.16,145);
+  ctx.save();ctx.textAlign='center';ctx.textBaseline='middle';
+  const rot=reduceMotion.matches?0:time*.000055;
+  for(let i=0;i<orbitPhrases.length;i++){
+    const a=i/orbitPhrases.length*TAU+rot;
+    const x=cx+Math.cos(a)*rx*.82;
+    const y=cy+Math.sin(a)*ry*1.18;
+    const fade=.48+.52*(.5+.5*Math.sin(a));
+    ctx.globalAlpha=fade;
+    ctx.font=`700 ${Math.max(8,Math.min(13,w*.018))}px Georgia,serif`;
+    ctx.fillStyle=i%3===0?'#aeeeff':'#e1e5ff';
+    ctx.shadowColor='#55d9ed';ctx.shadowBlur=8;
+    ctx.save();ctx.translate(x,y);ctx.rotate(Math.cos(a)*-.14);ctx.fillText(orbitPhrases[i],0,0);ctx.restore();
+  }
+  ctx.restore();ctx.globalAlpha=1;ctx.shadowBlur=0;
+}
+function drawFloatingHearts(time){
+  const items=[{x:.19,y:.61,s:14},{x:.8,y:.57,s:18},{x:.25,y:.42,s:9},{x:.72,y:.78,s:12},{x:.87,y:.39,s:10}];
+  ctx.save();ctx.textAlign='center';ctx.textBaseline='middle';
+  items.forEach((p,i)=>{const bob=reduceMotion.matches?0:Math.sin(time*.001+i*1.7)*7;ctx.font=`${p.s}px Arial`;ctx.fillStyle=i%2?'#6ee4f0':'#b9baff';ctx.shadowColor='#55d9ed';ctx.shadowBlur=13;ctx.globalAlpha=.65;ctx.fillText('♥',p.x*w,p.y*h+bob);});
+  ctx.restore();ctx.globalAlpha=1;ctx.shadowBlur=0;
+}
+function render(time){
+  if(!started)return;
+  lastTime=time;
+  drawBackground(time);drawGalaxy(time);drawOrbitWords(time);drawFloatingHeart(time);drawFloatingHearts(time);
+  raf=requestAnimationFrame(render);
+}
+function enterUniverse(){
+  intro.classList.remove('active');universeScreen.classList.add('active');
+  started=true;resize();
+  raf=requestAnimationFrame(render);
+}
+function openMessage(index){
+  currentMessage=(index+messages.length)%messages.length;
+  const m=messages[currentMessage];
+  $('messageIcon').textContent=m.icon;$('messageKicker').textContent=m.kicker;
+  $('messageTitle').textContent=m.title;$('messageText').textContent=m.text;
+  $('messageSignature').textContent=m.sign;
+  $('nextButton').textContent=currentMessage===messages.length-1?'MAKE ANOTHER WISH ↻':'NEXT WISH →';
+  $('messageLayer').classList.add('show');
+}
+function closeMessage(){$('messageLayer').classList.remove('show');}
+$('enterButton').addEventListener('click',enterUniverse);
+$('heartHotspot').addEventListener('click',()=>openMessage(0));
+$('forYouButton').addEventListener('click',()=>openMessage(1));
+$('foreverButton').addEventListener('click',()=>openMessage(2));
+$('backButton').addEventListener('click',closeMessage);
+$('nextButton').addEventListener('click',()=>openMessage(currentMessage+1));
+$('messageLayer').addEventListener('click',e=>{if(e.target===$('messageLayer'))closeMessage();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMessage();});
+window.addEventListener('resize',()=>{if(started)resize();},{passive:true});
+function ambientHearts(){
+  const root=$('ambient');
+  const rand=seedRandom(3381);
+  for(let i=0;i<25;i++){
+    const el=document.createElement('span');el.className='ambient-heart';el.textContent=i%3===0?'✦':(i%3===1?'✧':'✺');
+    el.style.left=(rand()*100)+'%';el.style.fontSize=(14+rand()*35)+'px';
+    el.style.animationDuration=(13+rand()*20)+'s';el.style.animationDelay=(-rand()*25)+'s';
+    root.appendChild(el);
+  }
+}
+ambientHearts();
+})();
+</script>
+</body>
+</html>
